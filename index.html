@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hall Of Fame ICOSA 14 : The First Wings</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="icon.ico">
+  <link rel="preload" as="image" href="aksa/aksa_sit.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- bentuk awan (dipakai berulang oleh script.js) -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="cloudFill" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="112">
+        <stop offset="0" style="stop-color:var(--cloud-a)"/>
+        <stop offset="1" style="stop-color:var(--cloud-b)"/>
+      </linearGradient>
+      <g id="cloud1" fill="url(#cloudFill)">
+        <circle cx="72" cy="76" r="34"/><circle cx="114" cy="54" r="44"/><circle cx="165" cy="70" r="38"/>
+        <rect x="40" y="72" width="172" height="38" rx="19"/>
+      </g>
+      <g id="cloud2" fill="url(#cloudFill)">
+        <circle cx="58" cy="82" r="26"/><circle cx="96" cy="62" r="36"/><circle cx="142" cy="48" r="32"/><circle cx="184" cy="74" r="32"/>
+        <rect x="32" y="78" width="184" height="32" rx="16"/>
+      </g>
+      <g id="cloud3" fill="url(#cloudFill)">
+        <circle cx="86" cy="70" r="40"/><circle cx="136" cy="58" r="46"/><circle cx="178" cy="84" r="26"/>
+        <rect x="46" y="80" width="150" height="30" rx="15"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- bintang malam: satu layer seukuran layar saja -->
+  <div class="stars" id="stars" aria-hidden="true" hidden></div>
+
+  <!-- matahari / bulan mengikuti jam asli pengunjung -->
+  <div class="orb" id="orb" aria-hidden="true"><span></span></div>
+
+  <!-- latar langit: bintang & awan dibuat oleh script.js -->
+  <div class="sky" id="sky" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero__plaque">
+      <div class="sit" id="sit" role="button" tabindex="0" aria-describedby="sitBubble">
+        <div class="aksa aksa--sit" aria-hidden="true"></div>
+        <p class="bubble" id="sitBubble" role="tooltip">Oh!, HI there mate, I'm Aksa, good to see you!, want swing some tour? scroll down then!</p>
+      </div>
+      <h1 id="heroTitle">Hall Of Fame</h1>
+      <p class="hero__event" id="heroEvent">ICOSA 14 : The First Wings</p>
+      <p class="hero__sub" id="heroSub">mereka yang membuatnya terjadi</p>
+    </div>
+    <a class="hero__hint" href="#wall" aria-label="Scroll ke bawah">
+      <span>scroll ke bawah</span><i aria-hidden="true"></i>
+    </a>
+  </header>
+
+  <main id="wall" class="wall"></main>
+
+  <footer class="foot">
+    <p id="footText"></p>
+    <button class="foot__aksa" id="toTop" type="button" aria-label="Kembali ke atas">
+      <span class="foot__tip" aria-hidden="true">ke atas!</span>
+      <span class="aksa aksa--bottom" aria-hidden="true"></span>
+    </button>
+  </footer>
+
+  <!-- Aksa terbang: kayu berbaling-baling, mengorbit website mengikuti scroll -->
+  <div class="flyer" id="flyer" aria-hidden="true">
+    <div class="flyer__move">
+      <div class="flyer__bank">
+        <div class="flyer__face">
+          <div class="flyer__rotor">
+            <span class="flyer__disc"></span>
+            <span class="blade blade--b"></span>
+            <span class="blade blade--a"></span>
+            <span class="flyer__hub"></span>
+          </div>
+          <span class="flyer__post"></span>
+          <div class="aksa aksa--hanging"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="sidenav" class="sidenav" aria-label="Lompat ke divisi"></nav>
+
+  <!-- Popup profil panitia -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box">
+    <div class="modal__peek" aria-hidden="true"><span class="aksa aksa--spirit"></span></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="modal__close" type="button" data-close aria-label="Tutup">&times;</button>
+
+      <div class="modal__head">
+        <img id="modalPhoto" alt="">
+        <div>
+          <h2 id="modalName"></h2>
+          <p class="modal__role" id="modalRole"></p>
+          <a class="modal__ig" id="modalIg" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+        </div>
+      </div>
+
+      <section class="modal__section">
+        <h3>Pesan</h3>
+        <blockquote id="modalMessage"></blockquote>
+      </section>
+
+      <section class="modal__section">
+        <h3>Lagu</h3>
+        <div id="modalSpotify"></div>
+      </section>
+    </div>
+    </div>
+  </div>
+
+  <!-- lineup 3D: dimuat saat papan ditekan -->
+  <div class="lineup" id="lineup" hidden role="dialog" aria-modal="true" aria-label="Lineup">
+    <div class="lineup__stage" id="lineupStage"></div>
+    <button class="lineup__close" type="button" data-lclose aria-label="Tutup">&times;</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
