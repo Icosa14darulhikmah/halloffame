@@ -70,7 +70,7 @@ window.HOF_CONFIG = {
         { name: "M. Alfiansyah Putra", role: "", photo: "", message: "", spotify: "", instagram: "" },
         { name: "Muhammad Al-Fatih", role: "", photo: "", message: "", spotify: "", instagram: "" },
         { name: "Gaza Abdurrahman", role: "", photo: "", message: "", spotify: "", instagram: "" },
-        { name: "Ihsan Said", role: "", photo: "Ihsan.webp", message: "Its ok to be like this. thanks all.", spotify: "https://open.spotify.com/track/0BxE4FqsDD1Ot4YuBXwAPp", instagram: "@hsn_said2410" },
+        { name: "Ihsan Said", role: "", photo: "Ihsan.gif", message: "Its ok to be like this. thanks all.", spotify: "https://open.spotify.com/track/0BxE4FqsDD1Ot4YuBXwAPp", instagram: "@hsn_said2410" },
         { name: "M. Jundullah Zamzamy", role: "", photo: "", message: "", spotify: "", instagram: "" },
         { name: "Kaysan Ahmad Arrayyan", role: "", photo: "", message: "", spotify: "", instagram: "" },
         { name: "M. Faza Ariyus", role: "", photo: "", message: "", spotify: "", instagram: "" },
